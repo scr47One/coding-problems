@@ -1,0 +1,30 @@
+
+
+/*
+ *  Insertion Sort
+ *  A is a set of keys with n length
+ *  Imagine if you want to sort a set of cards starting with de card with number 2
+ *  first create a for-loop where j takes the number of the card 2
+ *  this loop ends when it get the last card in the set
+*/
+
+for j=2 to A.length
+    //the variable key takes de value of the card in A in the current j position
+    //this is the card that we going to insert in the set
+    key = A[j]
+    //the i variable takes the value of j decremented by 1
+    i = j - 1
+    //with the while-loop get the condition to A in the position of i must be greater than key
+    //and i greater than 0
+    while i > 0 and A[i] > key
+        //A at i + 1 position takes de A at i current position
+        A[i + 1] = A[i]
+        //then decrement i
+        i = i - 1
+    //A at i + 1 position get the key value
+    A[i + 1] = key
+
+
+    
+
+
