@@ -1,4 +1,4 @@
-package algorithms.linearsearch;
+package eazy;
 
 public class LinearSearch {
 

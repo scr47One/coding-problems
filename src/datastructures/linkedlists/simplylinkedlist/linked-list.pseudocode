@@ -1,0 +1,4 @@
+/**
+a linked list is a data structure that has objects in linear order,
+each of them had a pointer to the next and previous object in the list
+*/

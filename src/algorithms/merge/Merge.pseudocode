@@ -1,0 +1,52 @@
+//function merge that get A as an array, p, q, r for the indexes of start, divide and the end of the array, respectively
+Merge (A, p, q, r)
+//n1 is the limit index of the left array (L), where L starts with 1 to n1, and + 1 as a sentinel value
+n1 = q - p + 1
+
+//n2 is the limit index of the rigth array (R), where R starts with 1 to n2 and + 1 for the sentinel value
+n2 = r - q
+
+//define the arrays mentioned above
+let L[1..n1 + 1] and R[1..n2 + 1] be new arrays
+
+//this loop inits at index 1 to n1 to go through the L array,
+//each value of the first array will be calculated by start (p) + current index (i) - 1
+for i = 1 to n1
+    L[i] = A[p + i - 1]
+
+//this loop comes from j = 1 to n2 for the second array (R)
+//each value of R[j] is the value of A in divider value (q) + current index (j)
+for j = 1 to n2
+    R[j] = A[q + j]
+
+//at the end of each array R and L, we set the value of the sentinels, that is a infinity value
+//this is to omit verify if an array is finished 
+//if compare an infinity value with a small one than infinity, inserts the shorter one each time till the end of the remaining array
+L[n1 + 1] = infinity
+R[n2 + 1] = infinity
+
+//to insert the values of the arrays in the original array we compare the value of each element in the array
+//if the value of the some array is small than the other one, 
+//the element is added to the original array and increment the current index of the array of this element
+i = 1
+j = 1
+for k = p to r
+    if L[i] <= R[j]
+        A[k] = L[i]
+        i = i + 1
+    else A[k] = R[j]
+        j = j + 1
+
+//MERGE SORT
+//Merge sort uses recursivity to divide the initial value till get only one value per array, always if p < r
+MergeSort(A, p, r)
+    //check if the initial value is small than the final value
+    if p < r
+        //get the divider value of each array
+        q = [(p + r) / 2]
+        //recursively send the array, and the indexes of p and q as the new end to get the first part of the array
+        MergeSort(A, p, q)
+        //recursively send the array, and the indexes of q + 1 and r to get the second part of the array
+        MergeSort(A, q + 1, r)
+        //finally use the Merge function to sort all arrays recursively
+        Merge(A, p, q, r)

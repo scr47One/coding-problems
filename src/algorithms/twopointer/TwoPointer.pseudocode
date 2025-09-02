@@ -1,0 +1,19 @@
+//get a target value by the sum of two elements in an n length array
+//we define two pointers in a SORTED ARRAY with N length, 
+//the left one is the inital index of the array, 
+//and the right one is the latest index in the array,
+//define the sum that is the point of compare with the target
+//
+left = 0, right = n - 1
+sum = 0 //even if the target is not 0 XD
+//then loop the array by checking if left < right (less than)
+while(left < right)
+    //the sum is equals the array in the left index and the array in the right index
+    sum = array[left] + array[right]
+    if(sum == target)
+        return true
+    else if (sum < target)
+        left = left + 1
+    else right = right - 1
+
+return false

@@ -1,4 +1,5 @@
-/**
+/*
+ ? HARD
  * Given an array of integers,
  * return a new array such that each element at index i of the new array is the product of all the numbers in the original array except the one at i.
  * For example, if our input was [1, 2, 3, 4, 5],
@@ -16,3 +17,17 @@ function getProductArray(arrayIntegers: number[]) {
 }
 
 console.log(getProductArray([1, 2, 3, 4, 5]));
+
+/**
+ * Escalabilidad: 6/10
+
+Legibilidad: 7/10
+
+Eficiencia: 5/10
+
+Correctitud general: 9/10
+
+Buenas prácticas: 6/10
+
+Dificultad: Intermedio
+*/

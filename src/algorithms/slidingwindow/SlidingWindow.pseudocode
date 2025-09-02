@@ -1,0 +1,71 @@
+//SlidingWindow is an algorithm that takes a subarray and "slides" through the original array
+//use two pointers, the start and the end of the subarray
+//the window increases or decreases its length dependig on the condition
+
+/*
+*Example
+* Get the  maximum sum of any contiguos subarray with length k
+*/
+//first define the values of the wStart and wEnd
+//then the maxSum and windowSum
+
+maxSumSubarray(array, k)
+    wStart = 0
+    wEnd = 0
+    maxSum = 0
+    windowSum = 0
+    
+    //loop the array to array.length
+    for wEnd to array.length //!loop with wEnd
+
+        //add array[wEnd] to windowSum and increment wEnd
+        windowSum = windowSum + array[wEnd]
+        //wEnd = wEnd + 1//!check, this increment is superfluos
+        //if end is more than k
+        // substract from windowSum the value of array[wStart] and then increment wStart value by 1
+        if wEnd >= k-1
+            //check if windowSum is higher than maxSum and update
+            if windowSum > maxSum
+                maxSum = windowSum
+            windowSum = windowSum - array[wStart]
+            wStart = wStart + 1
+
+    //returns the last maxSum value
+    return maxSum
+
+/*
+*
+*   Given an array A of positive numbers and a positive number S,
+*   find the shortest lenght of a contiguos subarray whose sum is greater than or equal to S
+*   if doesn't exist return 0
+*/
+//Define a function with parameters A, S and returns the min length
+minSubarraySum(A,S)
+    //Define the variables wStart, wEnd, wSum, minLength, currLength
+    wStart = 0
+    wEnd = 0
+    currLength = 0
+    minLength = infiniy
+    wSum = 0
+    //loop through A from wEnd to A.length
+    for wEnd to A.length
+        //add A[wEnd] to wSum
+        wSum = wSum + A[wEnd]
+        //!while wSum is greater or equal to S
+        while wSum >= S
+            //!currLength is wEnd - wStart + 1
+            currLength = wEnd - wStart + 1
+            //verify if currLength is less or equal to minLength
+            if currLength < minLength
+                //update the minLength with the currLength value
+                minLength = currLength
+            //substract A[wStart] to the wSum
+            wSum = wSum - A[wStart]
+            //increment wStart by 1
+            wStart = wStart + 1
+            
+    if minLength == infinity
+        return 0
+    //return the minLength
+    return minLength
+

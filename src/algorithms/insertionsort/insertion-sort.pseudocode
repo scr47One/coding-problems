@@ -23,8 +23,3 @@ for j=2 to A.length
         i = i - 1
     //A at i + 1 position get the key value
     A[i + 1] = key
-
-
-    
-
-

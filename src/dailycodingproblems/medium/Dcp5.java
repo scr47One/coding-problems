@@ -2,8 +2,8 @@ package dailycodingproblems;
 
 
 public class Dcp5 {
-    /**
-     * 
+    /*
+     ? MEDIUM
      * cons(a, b) constructs a pair, and 
      * car(pair) and cdr(pair) returns the first and last element of that pair. 
      * For example, 
@@ -11,10 +11,10 @@ public class Dcp5 {
      * cdr(cons(3, 4)) returns 4.
      * Given this implementation of cons:
      * def cons(a, b):
-        def pair(f):
-            return f(a, b)
-        return pair
-        Implement car and cdr.
+     *  def pair(f):
+     *      return f(a, b)
+     *  return pair
+     * Implement car and cdr.
     */
 
     public static void main(String[] args) {
@@ -49,9 +49,7 @@ class Pair {
         return b;
     }
 }
-
 class Cons {
-
     private final Pair pair;
 
     Cons(int a, int b) {
@@ -61,5 +59,16 @@ class Cons {
     public Pair getPair() {
         return pair;
     }
-
 }
+
+/*
+ * Escalabilidad: 7/10
+
+Legibilidad: 8/10
+
+Eficiencia: 9/10
+
+Correctitud general: 8/10
+
+Buenas prácticas: 8/10
+ */

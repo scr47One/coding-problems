@@ -1,0 +1,128 @@
+package eazy;
+
+public class Dcp8 {
+
+    Tree nTree;
+    public static void main(String[] args) {
+        Dcp8 exDcp8 = new Dcp8();
+        exDcp8.buildTree();
+        exDcp8.treeLoop(exDcp8.nTree.root);
+        /*
+            ? EASY 1h 1h
+         * A unival tree (which stands for "universal value") is a tree where all nodes under it have the same value.
+         * Given the root to a binary tree, count the number of unival subtrees.
+         * For example, the following tree has 5 unival subtrees:
+         *   0
+         *  / \
+         * 1   0
+         *    / \
+         *   1   0
+         *  / \
+         * 1   1
+         */
+
+        
+        //? get the count of the leaf nodes in the whole tree
+        //? recursively loop through the tree
+        //? verify if had children, if true compare the value of the children with the parent one, if yes is a univalue subtree
+        //? if not count 1 (that means the node is a leaf)
+        System.out.println(exDcp8.sum);
+    }
+
+    int sum = 0;
+
+    boolean treeLoop(Node node) {
+        if(node == null) {
+            return false;
+        }
+        
+        int l, r, root;
+        boolean bl, br;
+        bl = treeLoop(node.getLeft());
+        br = treeLoop(node.getRight());
+
+        if(bl || br) {
+            //if had children, verify if the values are the same or null
+            root = node.getValue();
+            l = node.getLeft() != null ? node.getLeft().getValue() : -1;
+            r = node.getRight() != null ? node.getRight().getValue() : -1;
+            System.out.println("root = " + root + " l= "+l + " r= "+r);
+            if ( (root == l && r == -1) || (root == r && l == -1) || r == l && root == r) {
+                System.out.println(" verdadero ");
+                sum++;
+            }
+        } else {
+            //if exists but don't have children is a leaf
+            System.out.println("rama + 1 " + sum);
+            sum++;
+        }
+
+        return true;
+    }
+
+    public void buildTree() {
+        this.nTree = new Tree(new Node(0));
+
+        this.nTree.root.setLeft(new Node(1));
+            this.nTree.root.getLeft().setLeft(new Node(1));
+            this.nTree.root.getLeft().setRight(new Node(1));
+
+        this.nTree.root.setRight(new Node(0));
+            this.nTree.root.getRight().setLeft(new Node(1));
+                this.nTree.root.getRight().getLeft().setLeft(new Node(1));
+                this.nTree.root.getRight().getLeft().setRight(new Node(1));
+            this.nTree.root.getRight().setRight(new Node(0));
+    };
+}
+
+class Tree {
+
+    Node root;
+
+    public Tree(Node root) {
+        this.root = root;
+    }
+}
+
+class Node {
+
+    private int value = -1;
+
+    private Node left, right;
+
+    public Node(int  value) {
+        this.value = value;
+    }
+
+    public int getValue() {
+        return value;
+    }
+
+    public void setValue(int value) {
+        this.value = value;
+    }
+
+    public Node getLeft() {
+        return left;
+    }
+
+    public void setLeft(Node left) {
+        this.left = left;
+    }
+
+    public Node getRight() {
+        return right;
+    }
+
+    public void setRight(Node right) {
+        this.right = right;
+    }
+
+}
+/*
+    * Escalabilidad: 6/10
+    * Legibilidad: 7/10
+    * Eficiencia: 8/10
+    * Correctitud general: 6/10
+    * Buenas prácticas: 5/10
+ */
