@@ -43,6 +43,6 @@ function RadixSort(A: number[]): number[] {
     return A
 }
 
-let arr = [329, 457, 657, 839, 436, 720, 355]
+let radixArr = [329, 457, 657, 839, 436, 720, 355]
 
-console.log(RadixSort(arr))
+console.log(RadixSort(radixArr))
