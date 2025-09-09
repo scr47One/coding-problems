@@ -1,4 +1,4 @@
-package algorithms.merge;
+package eazy;
 
 public class Merge {
     public static void main(String[] args) {

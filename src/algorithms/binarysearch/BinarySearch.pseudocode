@@ -1,0 +1,16 @@
+//Given A as a sorted array and a target as params, with start and end index values
+BinarySearch(A, start, end, target)
+    q = (start + end) / 2 //ignore by the moment the truncate implicit function
+    if start < end
+        if A[q] == target
+            return q
+        else 
+            if A[q] > target
+                return BinarySearch(A, start, q - 1, target)
+            else
+                return BinarySearch(A, q + 1, end, target)
+
+/**
+*correcciones: 1 + 1 + 1
+*revision: 1
+**/

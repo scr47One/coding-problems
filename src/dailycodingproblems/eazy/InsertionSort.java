@@ -1,4 +1,5 @@
-package algorithms.insertionsort;
+
+package eazy;
 
 public class InsertionSort {
 
