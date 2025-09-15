@@ -11,7 +11,7 @@
 //define the left and right pointer
 //the target will be init as the value of the left pointer
 //k as the number of the initial duplicated numbers
-const arr = [0,0,1,1,1,2,2,3,3,4]
+const arr2 = [0,0,1,1,1,2,2,3,3,4]
 
 function removeDuplicates(array: number[]): number {
     let i = 0
@@ -24,4 +24,4 @@ function removeDuplicates(array: number[]): number {
     return i+1
 }
 
-console.log(removeDuplicates(arr))
+console.log(removeDuplicates(arr2))

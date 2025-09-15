@@ -1,6 +1,6 @@
 //Revisión fallida,
 
-const arr = [1, 3, 4, 6, 8, 9, 11, 14]
+const arr1 = [1, 3, 4, 6, 8, 9, 11, 14]
 const tar = 17
 
 function getPair(array: number[], target: number): {l: number, r: number} | false {
@@ -18,4 +18,4 @@ function getPair(array: number[], target: number): {l: number, r: number} | fals
     return false;
 }
 
-console.log(getPair(arr,tar))
+console.log(getPair(arr1,tar))

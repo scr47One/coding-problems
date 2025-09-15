@@ -9,12 +9,12 @@
  * You can modify the input array in-place.
  */
 
-let a = [3, 4, -1, 1];
+let a1 = [3, 4, -1, 1];
 
 // first sort the array
-a = a.sort((a, b) => a - b);
+a1 = a.sort((a, b) => a - b);
 
-getMissedNumber(a);
+getMissedNumber(a1);
 
 function getMissedNumber(list: number[]) {
 	const b: number[] = [];

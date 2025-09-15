@@ -30,6 +30,6 @@ function QuickSort(A: number[], p: number, r: number) {
 }
 
 
-let arr = [10, 7, 8, 9, 1, 5]
-QuickSort(arr, 0, arr.length - 1)
-console.log(arr)
+let arr3 = [10, 7, 8, 9, 1, 5]
+QuickSort(arr3, 0, arr3.length - 1)
+console.log(arr3)

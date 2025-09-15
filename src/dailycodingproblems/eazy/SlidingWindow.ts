@@ -39,7 +39,7 @@ function minSubarraySum(A: number[], S: number): number {
 
     return minLength
 }
-
+//@ts-ignore
 let arr = [2, 1, 5, 2, 8], S = 7
 
 console.log(minSubarraySum(arr,S))

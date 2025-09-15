@@ -2,7 +2,7 @@ function CountingSort(A: number[], exp: number): number[] {
     let count: number[] = Array(10).fill(0), output: number[] = Array(A.length)
     
     for(let i = 0; i < A.length; i++) {
-        const index = ((A[i] / exp) % 10).toFixed(0)
+        const index:number = parseInt(((A[i] / exp) % 10).toFixed(0))
         count[index] += 1
     }
 
@@ -11,7 +11,7 @@ function CountingSort(A: number[], exp: number): number[] {
     }
 
     for(let i = A.length - 1; i >= 0; i-- ) {
-        const index = ((A[i] / exp) % 10).toFixed(0)
+        const index:number = parseInt(((A[i] / exp) % 10).toFixed(0))
         output[count[index] - 1] = A[i]
         count[index] -= 1
     }

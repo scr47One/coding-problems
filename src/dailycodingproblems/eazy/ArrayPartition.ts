@@ -35,9 +35,9 @@ function arrayPairSum(A: number[]): number {
     return sum
 };
 
-let  nums = [6,2,6,5,1,2]
+let  nums1 = [6,2,6,5,1,2]
 
-console.log(arrayPairSum(nums)) //9
+console.log(arrayPairSum(nums1)) //9
 
 /** //?Revisión
  * function arrayPairSum(A: number[]): number {

@@ -1,3 +1,5 @@
+//@ts-ignore
+
 /*
  * You run an e-commerce website and want to record the last N order ids in a log. Implement a data structure to accomplish this, with the following API:
  * record(order_id): adds the order_id to the log 
@@ -22,6 +24,7 @@ type Stack<T> = {
 // we do a stack S and an auxiliar stack auxStack, create the methods push, pop and isEmpty
 const push = (stack: Stack<number>, value: number): Stack<number> => {
     stack.top++;
+    //@ts-ignore
     stack[stack.top] = value;
     return stack;
 }
@@ -30,6 +33,7 @@ const pop = (stack: Stack<number>): {val: number, stack: Stack<number>} => {
     if(isEmpty(stack)) {
         throw new Error("overflow")
     } else {
+        //@ts-ignore
         let val = stack[stack.top];
         stack.top--;
         return {val , stack};
@@ -40,6 +44,7 @@ const pop = (stack: Stack<number>): {val: number, stack: Stack<number>} => {
 const isEmpty = (stack: Stack<number>): boolean => stack.top < 0
 
 //!inicializa en -1
+//@ts-ignore
 let S: Stack<number> = {
     //! top: 0
     top: -1
@@ -54,7 +59,9 @@ let aux: Stack<number> = {
 // first create a method called record and pass an order id (order_id)
 function record(recordId: number) {
     // as a parameter, then add to the end of a data structure (stack)
+    //@ts-ignore
     S = push(S, recordId);
+    //@ts-ignore
     console.log(S.top)
 }
 // for searching the ith element:
@@ -64,14 +71,18 @@ function getLast(i: number) {
     while(i>=0) {
         // if i-1 is equal to 0, return the value of the top in the stack S
         if(i===0) {
+            //@ts-ignore
             console.log("the value is = " + S[S.top])
             return value
         } else {
             // else get the top of the stack S and insert the value to de aux stack
             // then pop the top of the stack S and decrement de i, 
+            //@ts-ignore
             const { val, stack } = pop(S);
+            //@ts-ignore
             S = stack;
             aux = push(aux, val);
+            //@ts-ignore;;
             value = S[S.top]
             i--;
         }
