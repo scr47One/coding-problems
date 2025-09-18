@@ -1,65 +1,47 @@
-QuickSort(A)
-    if A.length > 1 
-        indexPivot = (A.length-1)/2 //ignore the floor, is pseudocode
-        pivot = A[indexPivot] 
-        L = [] and R = []
-
-        li = 0
-        ri = 0
-
-        for i = 0 to A.length - 1
-            if i != indexPivot
-                if pivot > A[i]
-                    L[li] = A[i]
-                    li++
-                else 
-                    R[ri] = A[i]
-                    ri++
-        return QuickSort(L) + pivot + QuickSort(R)
-    
-
-#region
-//? CANON CLRS
-//Given a procedure named QuickSort thats get an A as array, p as the initial index and r as the finish index
-//QuickSort(Array, 0, Array.length - 1)
+//#Region
+//Given a function that takes an array A and two index for start and end (p, r) respectively
 QuickSort(A, p, r)
-    //if the initial index si less than the finishi index then
+    //We make de condition to finish the recursivity
+    //that is when the start index p is less than end index r
     if p < r
-        // gets the final position at the current iteration
+        //set the value of q calculated by the partition subroutine that takes the same parameters as QuickSort function
         q = Partition(A, p, r)
-        // iterate between the left and the rigth part without the q (current position of the pivot)
-        QuickSort(A, p, q - 1)
-        QuickSort(A, p, q + 1)
-
-Partition(A, p, r)
-    x = A[r] //pivot, the last element in the current array
-    i = p - 1 //starts
-
-    //loop from starts to end - 1    
-    for j = p to r - 1
-        if A[j] <= x //check if A[j] is less than the pivot
-            i = i + 1//increment i to exchange the ith element with the jth element
-            exchange A[i] with A[j]
-    //exchange the ith + 1 element with the rth element
-    exchange A[i + 1] with A[r]
-    //return the current position of the pivot
-    return i + 1
-#endregion
-
-
-QuickSort(A, p, r)
-    if p < r
-        q = Partition(A, p, r)
+        //Recursively repeat the left and right side of the array, each side without takes the pivot
         QuickSort(A, p, q - 1)
         QuickSort(A, q + 1, r)
 
+//The subroutine Partitions will return the current position of the pivot on the array
+//this function takes the same parameters as the QuickSort one
 Partition(A, p, r)
+    //the pivot x starts with the A in r index value
+    x = A[r]
+    //the index for the values that be less than the pivot takes the value of the start index p minus 1
+    i = p - 1
+    //loop through the array from p to r 
+    for j = p to r
+        //then compare if the A at j is less than the pivot x
+        if A[j] < x
+        // if true increment i by 1 and swap the value of A[i] with A[j]
+        i = i + 1
+        swap A[i] with A[j]
+    //set the value of the pivot on the last value + 1 of i to the end at the minor values of the pivot
+    //this, when the loop ends swap the A at r index with A at i + 1 index
+    swap A[i + 1] with A[r]
+    //finally return the index of the pivot that is i + 1
+    return i + 1
+//by the moment we can ignore the swap function for minimal style
+//#EndRegion
+
+
+
+RandomizedPartition(A, p, r)
+    exchange A[Random(p, r)] with A[r]
     x = A[r]
     i = p - 1
-    for j = p to r - 1
-        if A[j] <= x
+    for j = p to r
+        if A[j] < x
             i = i + 1
             exchange A[i] with A[j]
-    exchange A[i + 1] to A[r]
+    exchange A[i + 1] with A[r]
     return i + 1
 
