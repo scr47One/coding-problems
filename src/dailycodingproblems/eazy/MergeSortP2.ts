@@ -11,13 +11,12 @@ class MergeSortAlgorithm {
         for(let i = 0; i < REnd; i++) {
             Right[i] = Arr[mid + 1 + i]
         }
- 
+
         Left[LEnd] = Infinity
         Right[REnd] = Infinity
 
         let i = 0, j = 0
         for (let k = 0; k < Arr.length; k++) {
-          
             if (Left[i] < Right[j]) {
                 Arr[k] = Left[i]
                 i++

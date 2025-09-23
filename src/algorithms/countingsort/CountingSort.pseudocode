@@ -60,35 +60,35 @@ CountingSort(A)
             countA[j] = countA[j] - 1;
 #endregion
 
-# region 
-/*
-* Versión personal repaso
-* Correcciones: 5 + 1 + 1 + 1 + 1
-* duda: 1
-* auto: 3
-*/
+#region
+//O(k + n)
 CountingSort(A)
-    max = A[0]
-    min = A[0]
-    output = []
-    
-    for i = 1 to A.length
-        if A[i] < min 
-            min = A[i]
-        else if A[i] > max
+    min = A[0] max = A[0]
+    //find the min, max value by compare with the values in the array
+    for i = 0 to A.length - 1
+        if A[i] > max
             max = A[i]
-
+        if A[i] < min
+            min = A[i]
+    //define the k range of values by the difference between values
     k = max - min + 1
-    let count as array [0..k] //omit filled by 0's
+    //define an array for safe the count of each value
+    let C be an array [0,..., k]
+    //count the concurrences and safe the count in the array
+    for i = 0 to A.length - 1
+        C[A[i] - min] = C[A[i] - min] + 1
+    
+    
+    for i = 1 to C.length - 1
+        C[i] = C[i] + C[i - 1]
+    
+    //define an output array with the length of the original array
+    let O be an array [ 0, ..., A.length]
+    for i = A.length - 1 downto 0
+        O[C[A[i]-min] - 1] = A[i]
+        C[A[i] - min] = C[A[i] - min] - 1
+    
+    for i = 0 to O.length - 1
+        A[i] = O[i]
 
-    for i = 0 to A.length
-        index =  A[i] - min
-        count[index] = count[index] + 1
-
-    for i = 1 to k - 1
-        count[i] = count[i] + count[i - 1]
-
-    for j = A.length - 1 downto 0
-        output[count[A[j] - min] - 1] = A[j]
-        count[A[j] - min] = count[A[j] - min] - 1
-# endregion
+#endregion

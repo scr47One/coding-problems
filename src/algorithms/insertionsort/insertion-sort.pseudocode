@@ -29,7 +29,7 @@
 * Given a function who receive an array A as a parameter, get the key value and replace with the next position if is bigger than the key value
 * by move the bigger values to the right till find the correct position of the key value that is where the value is equals or less than the key
 */
-
+#region
 InsertionSort(A)
     for j = 1 to A.length - 1
         //set the value of the key value with A[j], this will change the key value for each element in the array
@@ -46,3 +46,23 @@ InsertionSort(A)
         //finally replace the last value of i + 1 with the key value
         A[i + 1] = key
         //repeat
+#endregion
+
+//worst case O(n**2)
+//best case O(n)
+//create a function with an array as a parameter
+insertionSort(A)
+//loop through the array from the second element (1 for 0-based languajes) to the end of the array
+    for j = 1 to A.length - 1
+        //set the value of the key element that is the current index in the loop
+        key = A[j]
+        //set the index of comparation that starts with the current index minus one
+        i = j - 1
+        //loop through the array while the index of comparation be greater than or equals to 0 and the current index in the array greater than the key element
+        while i >= 0 and A[i] > key
+        //at the comparation index plus one set the value of the current comparation index and then decrement the comparation index
+            A[i + 1] = A[i]
+            i = i - 1
+        //while no, set the value of the key element in the final value of the comparation index plus one
+        A[i + 1] = key
+

@@ -8,8 +8,7 @@ class RandomizedQuickSort {
         }
     }
     partition(array: number[], low: number, high: number): number {
-        const random = this.getRandomIndex(low, high)
-        this.swap(array, high, random);
+        this.swap(array, high, this.getRandomIndex(low, high));
         const pivot = array[high]
         let i = low - 1
         for (let j = low; j < high; j++) {

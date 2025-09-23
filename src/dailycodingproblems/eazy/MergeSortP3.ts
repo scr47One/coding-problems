@@ -8,7 +8,6 @@ function  _Merge(Arr: number[], p: number, q: number, r: number): void {
     for (let i = 0; i < n1; i++) LArr[i] = Arr[p + i];
     for (let j = 0; j < n2; j++) RArr[j] = Arr[q + 1 + j];
 
-    
     LArr[n1] = Infinity
     RArr[n2] = Infinity
 
