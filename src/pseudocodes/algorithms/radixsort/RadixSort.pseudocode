@@ -1,0 +1,77 @@
+
+#region
+CountingSort(A, exp)
+
+    Let countA be an Array[0..9 * (0)] and output an Array[] of size A.length    
+
+    for i = 0 to A.length - 1
+        index = (A[i] / exp) % 10
+        count[index] = count[index] + 1
+
+    for i = 1 to 9
+        count[i] = count[i] + count[i - 1]
+
+    for i = A.length - 1 downto 0
+        index = (A[i] / exp) % 10
+        output[count[index] - 1] = A[i]
+        count[index] = count[index] - 1
+    
+    for i = 0 to A.length - 1
+        A[i] = output[i]
+
+
+GetMax(A)
+    max = A[0]
+    for i = 1 to A.length-1
+        if max is less than A[i]
+            max = A[i]
+    return max
+
+
+RadixSort(A)
+    max = GetMax(A)
+    exp = 1
+
+    while (max / exp) > 0
+        CountingSort(A, exp)
+        exp = exp * 10
+#endregion
+
+
+//Sort algorithm whithout compare for arrays thats its elements length is near the same
+//complexity O(d(n + k))
+GetMax(A)
+    //given an array find the max value
+    max = A[0]
+    for i = 1 to A.length - 1
+        if A[i] > max
+            max = A[i]
+    return max
+
+CountingSort(A, d)
+    //set the array with range of the digits from 0 to 9
+    let C be an array [0,...,9]
+    for i = 0 to A.length - 1
+        index = (A[i]/d) % 10
+        C[index] = C[index] + 1 
+    
+    for i = 1 to C.length - 1
+        C[i] = C[i] + C[i - 1]
+
+    let O be an array [0,...,A.length]
+
+    for i = A.length - 1 downto 0
+        index = (A[i]/d) % 10
+        O[C[index] - 1] = A[i]
+        C[index] = C[index] - 1
+    
+    for i = 0 to O.length - 1
+        A[i] = O[i]
+
+RadixSort(A)
+    max = GetMax(A)
+    d = 1
+
+    while max / d bigger than 0
+        CountingSort(A,d)
+        d = d * 10

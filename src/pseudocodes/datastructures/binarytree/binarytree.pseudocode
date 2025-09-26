@@ -1,0 +1,62 @@
+//Complexity(O(log n) worst case O(n))
+//given a binary tree datastructure define
+class Node()
+    Node left
+    Node right
+    key
+
+//insertion
+//Given a function thats receive a new key value and a T binary tree
+Insertion(key, T)
+    //verify if the tree is void
+    //repeat
+    if T.key is null
+        T.key = key
+    //else if the key value is less than T.Key send to the left subtree
+    else if key is less than T.key
+            //verify if the node is null
+            if T.left is null
+                T.left = new Node(key)
+            else
+                Insertion(key, T.left)
+        //else if the key value is bigger than the T.key send to the right subtree
+        else if key is bigger than T.key
+            //verify if the node is null
+            if T.right is null
+                T.right = new Node(key)
+            else
+                Insertion(key, T.right)
+
+//search
+Search(key, T)
+    //first if key is equals return T
+    if T.key equals to key
+        return T
+    else 
+        //search at the left if is not null if key is less than T.key and repeat
+        if T.key is bigger than key
+            if T.left is not null
+                return Search(key, T.left )
+        else 
+        //else search at the right and repeat
+            if T.right is not null
+                return Search(key, T.right)
+    //otherwise return null
+    return null
+
+//height
+GetHeight(T) 
+    //first verify if is not null
+    if T is not null
+        //get the height of each side and compare to get the max height value
+        left = GetHeight(T.left)
+        right = GetHeight(T.right)
+        //return the max value plus the 1 of the current node
+        if left is bigger than right
+            return left + 1
+        else 
+            return right + 1
+    else
+        //else return 0
+        return 0
+//traversals
