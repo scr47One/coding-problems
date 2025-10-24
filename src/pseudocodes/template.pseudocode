@@ -1,0 +1,47 @@
+//#Region STANDARD PSEUDOCODE TEMPLATE
+//Author: Humberto
+//Purpose: Standardized pseudocode file for algorithm and data structure study
+//Version: 1.0
+//#EndRegion
+
+
+//#Region UNDERSTANDING
+//Goal: [Describe the objective of the algorithm here]
+//Approach: [Briefly explain the chosen strategy or logic]
+//#EndRegion
+
+
+//#Region IDENTIFICATION
+//Algorithm name: [Name of the algorithm]
+//Category: [e.g., Sorting, Searching, Graph, etc.]
+//Data structure used: [e.g., Array, Stack, Queue, Tree]
+//#EndRegion
+
+
+//#Region IMPLEMENTATION
+//Write your pseudocode here following the standard syntax
+
+Main()
+    //Example structure:
+    //A = [ ]
+    //result = YourFunction(A)
+    //print("Result:", result)
+end Main
+
+//#EndRegion
+
+
+//#Region COMPLEXITY
+//Time Complexity: [O(?)]
+//Space Complexity: [O(?)]
+//Best Case: [Describe briefly]
+//Worst Case: [Describe briefly]
+//Average Case: [Describe briefly]
+//#EndRegion
+
+
+//#Region PROBLEM SOLVING
+//Problem addressed: [Describe the problem]
+//Reasoning: [Explain the logic or design decisions]
+//Possible improvements: [Mention optimizations or edge cases]
+//#EndRegion

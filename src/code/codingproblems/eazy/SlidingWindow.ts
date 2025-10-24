@@ -47,4 +47,15 @@ console.log(minSubarraySum(arr,S))
 /**
  * 
  */
-
+function slidingWindowG(array: number[], condition: Function) {
+    let start = 0, end = 0, current = 0;
+    for (end = 0; end < array.length; end++) {
+        current = end - start
+        while(!condition(array, start, end, current)) {
+            start++;
+        }
+        if(condition(array, start, end, current)) {
+            return current
+        }
+    }
+}

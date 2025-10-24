@@ -6,26 +6,21 @@ class Node()
     key
 
 //insertion
+//O(n) worst case
 //Given a function thats receive a new key value and a T binary tree
 Insertion(key, T)
-    //verify if the tree is void
+    //verify if the tree is null make a new Node
     //repeat
-    if T.key is null
-        T.key = key
-    //else if the key value is less than T.Key send to the left subtree
+    if T is null
+        T = new Node(key)
     else if key is less than T.key
-            //verify if the node is null
-            if T.left is null
-                T.left = new Node(key)
-            else
-                Insertion(key, T.left)
-        //else if the key value is bigger than the T.key send to the right subtree
-        else if key is bigger than T.key
-            //verify if the node is null
-            if T.right is null
-                T.right = new Node(key)
-            else
-                Insertion(key, T.right)
+        //else if the key value is less/more than T.Key send to the left/right subtree
+        T.left = Insertion(key, T.left)
+    else if key is bigger than T.key
+        T.right = Insertion(key, T.right)
+    //if equals ignore it
+    T = UpdateHeightAndBalance(T)
+    return T
 
 //search
 Search(key, T)
@@ -44,19 +39,147 @@ Search(key, T)
     //otherwise return null
     return null
 
-//height
+
+//O(1) used has subroutine in insertion
 GetHeight(T) 
     //first verify if is not null
     if T is not null
-        //get the height of each side and compare to get the max height value
-        left = GetHeight(T.left)
-        right = GetHeight(T.right)
         //return the max value plus the 1 of the current node
-        if left is bigger than right
+        if T.left is bigger than T.right
             return left + 1
         else 
             return right + 1
     else
-        //else return 0
         return 0
-//traversals
+
+//O(1) used has subroutine in insertion
+//return if is balanced and the side of the node if not balanced
+GetIfUnbalanced(T)
+    if T is equals to Null
+        return [true, ""] // use an enum for LEFT, RIGHT
+    rest = T.right.height or 0  - T.left.height or 0
+
+    if Absolute(rest) is less or equals to 1
+        return [true, ""]
+    else 
+        //if is not balanced return Y/N by the side that is not balanced, if is right or left (true/false)
+        side = "LEFT"
+        if T.right.height is bigger than T.left.height
+            side = "RIGHT"
+
+        return [false, side]
+
+//subroutine in insertion
+//O(1) do in a single node
+Balance(T, side)
+    if side is equals to "RIGHT"
+        if T.right.right.height is bigger than T.right.left.height
+            return SimpleRotation(T, side)
+        else
+            return DoubleRotation(T, side)
+    else 
+        if T.left.left.height is bigger than T.left.right.height 
+            return SimpleRotation(T, side)
+        else
+            return DoubleRotation(T, side)
+
+//O(1) do in a single node
+SimpleRotation(T, side)
+    if side is equals to "RIGHT"
+        nodeAux = T.right.left
+        //first set the root of the subtree as a left children of the side
+        T.right.left = T
+        //set the right in the root
+        T = T.right
+        //set the nodeAux node in the right side of the past root
+        T.left.right = nodeAux
+    else 
+        nodeAux = T.left.right
+        //first set the root of the subtree as a left children of the side
+        T.left.right = T
+        //set the right in the root
+        T = T.left
+        //set the nodeAux node in the right side of the past root
+        T.right.left = nodeAux
+    GetHeight(T)
+    return T
+
+//O(1) do in a single node
+DoubleRotation(T, side)
+    //RL
+    if side is equals to "RIGHT"
+        //1
+        T.right = SimpleRotation(T.right, "LEFT")
+        //2
+        return SimpleRotation(T, "RIGHT")
+    //LR
+    else 
+        //1
+        T.left = SimpleRotation(T.left, "RIGHT") 
+        //2
+        return SimpleRotation(T, "LEFT")
+
+//O(1)
+UpdateHeightAndBalance(T)
+    GetHeight(T)
+    [balanced, side] = IsBalanced(T)
+    if balanced is false
+        T = Balance(T,Side)
+    return T
+
+/*
+    first case: is a leaf, delete
+    second case: has one child, 
+                    the child becomes the new root, 
+                        delete the previous root
+    third case: has two children
+                    get the in order successor node, that will be the new root
+                        delete the previous root
+*/
+//O(h)
+Delete(T, key)
+    if T is Null
+        return Null
+
+    if key < T.key
+        T.left = Delete(T.left, key)
+    else if key > T.key
+        T.right = Delete(T.right, key)
+    else
+        if T.left is Null and T.right is Null
+            return Null
+        else if T.left is Null
+            return T.right
+        else if T.right is Null
+            return T.left
+        else
+            M = GetSuccessor(T.right)
+            T = ReplaceNode(T, M)
+    return UpdateHeightAndBalance(T)
+
+ReplaceNode(T, M)
+    T.key = M.key
+    T.right = Delete(T.right, M.key)
+    return T
+
+//O(h)
+GetSuccessor(T)
+    if T.left is Null
+        return T
+    else
+        return GetMinimum(T)
+
+//O(log n) In a balanced tree
+GetMinimum(T)
+    while T.left is not Null
+        T = T.left
+    return T
+
+//O(log n) In a balanced tree
+GetMaximum(T)
+    while T.right is not Null
+        T = T.right
+    return T
+
+
+

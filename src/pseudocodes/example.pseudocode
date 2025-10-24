@@ -1,0 +1,47 @@
+//#Region UNDERSTANDING
+//Goal: Calculate the sum and average of an array of numbers.
+//Demonstrates assignment, loops, conditions, and modular structure.
+//#EndRegion
+
+
+//#Region IMPLEMENTATION
+CalculateAverage(A)
+    //Initialization
+    n = length(A)
+    sum = 0
+
+    //Accumulate all elements
+    for i = 0 to n - 1
+        sum = sum + A[i]         //Assignment operator
+    end for
+
+    //Conditional to avoid division by zero
+    if n != 0
+        average = sum / n        //Assignment
+    else
+        average = 0
+    end if
+
+    return average
+end CalculateAverage
+
+
+Main()
+    A = [10, 20, 30, 40]
+    result = CalculateAverage(A)
+    print("Average:", result)
+end Main
+//#EndRegion
+
+
+//#Region COMPLEXITY
+//Time Complexity: O(n) because the array is traversed once
+//Space Complexity: O(1) because only constant extra space is used
+//#EndRegion
+
+
+//#Region PROBLEM SOLVING
+//Problem: Need to compute average efficiently and safely
+//Reasoning: Simple linear traversal with conditional guard
+//Improvement: Could add validation for non-numeric inputs
+//#EndRegion

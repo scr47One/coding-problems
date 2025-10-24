@@ -13,14 +13,14 @@ public class Dcp6 {
     }
 }
 
-class Node {
+class NodeTree {
     //Create a class Node with fields data and both
     int data;
     int both;
 
     //Create a constructor of class with a data param
     //Set the inital values of data and both
-    public Node(int data) {
+    public NodeTree(int data) {
         this.data = data;
         this.both = 0;
     }
@@ -28,8 +28,8 @@ class Node {
 
 class XORLinkedList {
 
-    Node head;
-    Node tail;
+    NodeTree head;
+    NodeTree tail;
 
     public XORLinkedList() {
         this.head = null;
@@ -38,7 +38,7 @@ class XORLinkedList {
 
     //Create a method called add with a param of type Node
     //In this method insert a new element at the end of the list
-    public void add(Node node) {
+    public void add(NodeTree node) {
         if(this.head == null) {
             this.head = node;
             this.tail = node;
@@ -49,8 +49,8 @@ class XORLinkedList {
     }
 
     //Create a function that returns a Node at the index in the param
-    public Node get(int index) {
-        return new Node(0);
+    public NodeTree get(int index) {
+        return new NodeTree(0);
     }
 
 }

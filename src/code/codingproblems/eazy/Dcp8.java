@@ -31,7 +31,7 @@ public class Dcp8 {
 
     int sum = 0;
 
-    boolean treeLoop(Node node) {
+    boolean treeLoop(NodeTree node) {
         if(node == null) {
             return false;
         }
@@ -61,36 +61,36 @@ public class Dcp8 {
     }
 
     public void buildTree() {
-        this.nTree = new Tree(new Node(0));
+        this.nTree = new Tree(new NodeTree(0));
 
-        this.nTree.root.setLeft(new Node(1));
-            this.nTree.root.getLeft().setLeft(new Node(1));
-            this.nTree.root.getLeft().setRight(new Node(1));
+        this.nTree.root.setLeft(new NodeTree(1));
+            this.nTree.root.getLeft().setLeft(new NodeTree(1));
+            this.nTree.root.getLeft().setRight(new NodeTree(1));
 
-        this.nTree.root.setRight(new Node(0));
-            this.nTree.root.getRight().setLeft(new Node(1));
-                this.nTree.root.getRight().getLeft().setLeft(new Node(1));
-                this.nTree.root.getRight().getLeft().setRight(new Node(1));
-            this.nTree.root.getRight().setRight(new Node(0));
+        this.nTree.root.setRight(new NodeTree(0));
+            this.nTree.root.getRight().setLeft(new NodeTree(1));
+                this.nTree.root.getRight().getLeft().setLeft(new NodeTree(1));
+                this.nTree.root.getRight().getLeft().setRight(new NodeTree(1));
+            this.nTree.root.getRight().setRight(new NodeTree(0));
     };
 }
 
 class Tree {
 
-    Node root;
+    NodeTree root;
 
-    public Tree(Node root) {
+    public Tree(NodeTree root) {
         this.root = root;
     }
 }
 
-class Node {
+class NodeTree {
 
     private int value = -1;
 
-    private Node left, right;
+    private NodeTree left, right;
 
-    public Node(int  value) {
+    public NodeTree(int  value) {
         this.value = value;
     }
 
@@ -102,19 +102,19 @@ class Node {
         this.value = value;
     }
 
-    public Node getLeft() {
+    public NodeTree getLeft() {
         return left;
     }
 
-    public void setLeft(Node left) {
+    public void setLeft(NodeTree left) {
         this.left = left;
     }
 
-    public Node getRight() {
+    public NodeTree getRight() {
         return right;
     }
 
-    public void setRight(Node right) {
+    public void setRight(NodeTree right) {
         this.right = right;
     }
 

@@ -17,19 +17,19 @@
 
  */
 
-type Stack<T> = {
+type StackType<T> = {
     top: number;
 
 }
 // we do a stack S and an auxiliar stack auxStack, create the methods push, pop and isEmpty
-const push = (stack: Stack<number>, value: number): Stack<number> => {
+const push = (stack: StackType<number>, value: number): StackType<number> => {
     stack.top++;
     //@ts-ignore
     stack[stack.top] = value;
     return stack;
 }
 
-const pop = (stack: Stack<number>): {val: number, stack: Stack<number>} => {
+const pop = (stack: StackType<number>): {val: number, stack: StackType<number>} => {
     if(isEmpty(stack)) {
         throw new Error("overflow")
     } else {
@@ -41,16 +41,16 @@ const pop = (stack: Stack<number>): {val: number, stack: Stack<number>} => {
 }
 //!error aquí 
 //! anterior const isEmpty = (stack: Stack<number>): boolean => stack.top <= 0
-const isEmpty = (stack: Stack<number>): boolean => stack.top < 0
+const isEmpty = (stack: StackType<number>): boolean => stack.top < 0
 
 //!inicializa en -1
 //@ts-ignore
-let S: Stack<number> = {
+let S: StackType<number> = {
     //! top: 0
     top: -1
 };
 
-let aux: Stack<number> = {
+let aux: StackType<number> = {
     //! top: 0
     top: -1
 };

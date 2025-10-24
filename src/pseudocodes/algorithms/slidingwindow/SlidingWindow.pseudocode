@@ -39,6 +39,7 @@ maxSumSubarray(array, k)
 *   find the shortest lenght of a contiguos subarray whose sum is greater than or equal to S
 *   if doesn't exist return 0
 */
+#region
 //Define a function with parameters A, S and returns the min length
 minSubarraySum(A,S)
     //Define the variables wStart, wEnd, wSum, minLength, currLength
@@ -68,4 +69,24 @@ minSubarraySum(A,S)
         return 0
     //return the minLength
     return minLength
+#endregion
+
+#region
+
+//Generic sliding window with an array A, condition C and lenght L as a params
+SlidingWindow(A, C, L)
+    S = 0 //start index
+    E = 0 //end index
+    CL = 0 //current window lenght
+    SC = 0
+    for i = 0 to A.length
+        E = i
+        CL = E - S
+        if CL > L 
+            S = S + 1
+
+        if SC is equals to C 
+            // something
+
+#endregion
 

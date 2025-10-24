@@ -1,4 +1,85 @@
-/**
-a linked list is a data structure that has objects in linear order,
-each of them had a pointer to the next and previous object in the list
-*/
+//#Region STANDARD PSEUDOCODE TEMPLATE
+//Author: Humberto
+//Purpose: Standardized pseudocode file for algorithm and data structure study
+//Version: 1.0
+//#EndRegion
+
+
+//#Region UNDERSTANDING
+//Goal: Increase and drecrease quickly a collection of elements
+//Approach: Just use a pointer to the next node or null if not
+//#EndRegion
+
+
+//#Region IDENTIFICATION
+//Algorithm name: Simply Linked List
+//Category: Data structure
+//Data structure used: Linked list
+//#EndRegion
+
+
+//#Region IMPLEMENTATION
+//Write your pseudocode here following the standard syntax
+
+class Node
+    next type Node
+    value type T //example of generic class if it should
+
+class SimpleLinkedList
+    node type Node
+    head type Node
+
+    procedure Search(x type T, node type Node)
+        if x == node.value
+            return node
+        else
+            node = node.next
+            Search(x, node)
+    end Search
+
+    procedure Insert(x type T, index type Integer, node type Node )
+        aux type Node = node
+        count type Integer = 0
+        while count < index
+            aux = aux.next
+            count = count + 1
+        newNode type Node = new Node(x)
+        newNode.next = aux.next
+        aux.next = newNode
+        return aux
+    end Insert
+
+    procedure Delete(index type Integer, node type Node) 
+        aux type Node = node
+        prev type Node = Null
+        count type Integer = 0
+        while count < index
+            prev = aux
+            aux = aux.next
+            count = count + 1
+
+        if count == 0
+            aux = aux.next
+            return aux
+        else 
+            prev.next = aux.next
+            return prev
+    end Delete
+
+//#EndRegion
+
+
+//#Region COMPLEXITY
+//Time Complexity: [O(n)] 
+//Space Complexity: [O(n)] 
+//Best Case: [O(1)] the first value is the searched, inserted or deleted one 
+//Worst Case: [O(n)] the last value is the searched, inserted or deleted one
+//Average Case: [O(n)]
+//#EndRegion
+
+
+//#Region PROBLEM SOLVING
+//Problem addressed: Use of memory decreases in certain cases than the arrays
+//Reasoning: Just use the memory for each element
+//Possible improvements: Link to the rear node
+//#EndRegion

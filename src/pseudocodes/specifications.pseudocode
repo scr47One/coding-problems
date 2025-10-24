@@ -1,0 +1,173 @@
+//#Region BASE SYNTAX RULES
+//Purpose: Provide consistent, readable pseudocode for algorithmic design and analysis.
+
+//1. Naming
+//   - Functions and procedures: PascalCase → ExampleFunction()
+//   - Variables and arrays: lowercase → index, temp, data, arrayA
+//   - Constants: UPPERCASE → MAX_SIZE, PI
+//   - Boolean flags: isEmpty, hasNext, found
+
+//2. Assignment and Comparison
+//   - Assignment: use "="
+//       Example: total = 0
+//   - Comparison: use standard math symbols
+//       ==  equal to
+//       !=  not equal to
+//       <   less than
+//       >   greater than
+//       <=  less than or equal to
+//       >=  greater than or equal to
+//
+//   Example:
+        if count == 0
+            print("Empty")
+        end if
+
+//3. Arithmetic Operations
+//   - Standard math notation: +, -, *, /, %, ^
+//   Example:
+//       average = (sum / n)
+
+//4. Control Structures
+//   IF-ELSE
+        if condition
+            ...
+        else if condition
+            ...
+        else
+            ...
+        end if
+ 
+//   WHILE LOOP
+        while condition
+            ...
+        end while
+ 
+//   FOR LOOP
+        for i = 0 to n - 1
+            ...
+        end for
+ 
+//   REPEAT-UNTIL
+        repeat
+            ...
+        until condition
+
+//5. Data Structures
+//   Arrays: A[i], B[j]
+//   Lists: list.add(x), list.remove(x), list.size()
+//   Stacks: stack.push(x), stack.pop(), stack.top()
+//   Queues: queue.enqueue(x), queue.dequeue()
+//   Dictionaries/Maps: map[key] = value
+
+//6. Functions & Procedures
+//   Function → returns a value
+//   Procedure → executes steps without returning
+//
+//   Example:
+        Function Sum(a, b)
+            return a + b
+        end Function
+ 
+        Procedure PrintArray(A)
+            for i = 0 to length(A) - 1
+                print(A[i])
+            end for
+        end Procedure
+
+//7. Comments & Regions
+   // comment for single line explanation
+   //#Region SECTION TITLE ... //#EndRegion for blocks
+
+//8. Input / Output
+//   read(variable)
+//   print(value)
+//   print("message", variable)
+
+//9. Logical Operations
+//   - Logical operators combine or invert boolean conditions.
+//   - Use readable, lowercase symbols or keywords.
+//
+//   Operators:
+//       and      → logical AND
+//       or       → logical OR
+//       not      → logical NOT
+//       xor      → exclusive OR
+//
+//   Examples:
+        if isEmpty == false and count > 0
+            print("Processing...")
+        end if
+
+        if not found
+            print("Item not found")
+        end if
+ 
+        result = (A > B) or (A == 0)
+        flag = not (x < 10 and y > 5)
+
+
+//9.1 Short-Circuit Logical Evaluation
+//   - Logical expressions using 'and' and 'or' are evaluated from left to right.
+//   - Evaluation stops as soon as the result is determined (short-circuit behavior).
+//   - This prevents unnecessary or unsafe evaluations.
+//
+//   Behavior:
+//       a) 'and' → stops if the first condition is FALSE
+//       b) 'or'  → stops if the first condition is TRUE
+//
+//   Example:
+        if x != 0 and (y / x) > 2
+            print("Valid division")
+        end if
+        // Safe: the second part (y / x) is only evaluated if x != 0
+ 
+        if user == null or user.isActive == false
+            print("Invalid user")
+        end if
+        // Safe: user.isActive is only checked if user exists
+//
+//   - Use short-circuit logic to avoid runtime errors and improve efficiency.
+//   - Parentheses may be used to clarify complex conditions.
+//
+//   Example:
+        if (not ready) or (hasError and not retried)
+            RestartProcess()
+        end if
+
+//10 TYPE / VARIABLE DECLARATION (using type keyword)
+//Purpose: Specify types or classes for variables and constants in algorithms
+
+// 1. Simple variable declaration
+x type Integer         // an integer variable
+y type Real = 0.0      // a real number, initialized
+
+// 2. Arrays
+A[1..n] type Array of Integer      // an array of integers indexed 1..n
+B[0..m-1] type Array of Real       // zero-based array
+
+// 3. Booleans
+flag type Boolean = false          // true/false flag
+
+// 4. Constants
+MAX_SIZE type Integer = 100        // constant with explicit type
+PI type Real = 3.14159
+
+// 5. Records / Structs
+Node type
+    data type Integer
+    next type Node or Null
+
+// 6. Instantiating objects / lists
+head type Node = null
+list type List of Integer = new List()
+
+// Notes:
+// - Use "type" to indicate the variable’s type
+// - Arrays, lists, and objects can be described with their structure
+// - Explicit types are optional unless needed to clarify algorithm behavior
+
+
+//#EndRegion
+
+

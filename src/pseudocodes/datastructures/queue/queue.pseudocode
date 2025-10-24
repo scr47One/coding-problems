@@ -1,0 +1,36 @@
+class Queue
+    front = 0
+    rear = 0
+    elements as an array
+
+//O(1)
+//return the first element without delete it
+Peek(S)
+    return elements[front]
+
+//O(1)
+//insert the element at rear of the queue
+Enqueue(S, x)
+    elements[rear] = x
+    rear = rear + 1
+
+//O(1)
+//delete the element at front of the queue
+Dequeue(S)
+    deleted = elements[front]
+    delete elements[front]
+    front = front + 1
+    return deleted
+
+//O(1)
+//get the size of the queue
+Size(S)
+    if si not IsEmpty(S)
+    return rear - front
+
+//O(1)
+//return if the queue is empty
+IsEmpty(S)
+    return front is equals to rear
+
+

@@ -1,4 +1,4 @@
-package dailycodingproblems.medium;
+
 
 
 public class Dcp5 {

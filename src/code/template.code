@@ -1,0 +1,104 @@
+//#Region UNIVERSAL CODE STANDARD TEMPLATE
+//Author: Humberto
+//Purpose: General programming template following code quality rubric
+//Version: 1.0
+//#EndRegion
+
+
+//#Region SCALABILITY
+/*
+Goal: Ensure the code can handle larger data sets, more features, or future growth.
+Guidelines:
+1. Use modular and reusable functions or classes.
+2. Avoid hard-coded values; use constants or configuration files.
+3. Use data structures and algorithms that scale with input size.
+4. Apply separation of concerns — logic, data, and presentation layers.
+5. Keep functions small and cohesive (single responsibility).
+6. Plan for maintainability: design extensible interfaces and avoid tight coupling.
+*/
+ //#EndRegion
+
+
+//#Region READABILITY
+/*
+Goal: Make code understandable by others (and future you).
+Guidelines:
+1. Follow consistent indentation (4 spaces standard).
+2. Use descriptive variable and function names (self-documenting code).
+3. Keep line length below 80–100 characters.
+4. Comment *why* something is done, not *what* it does (the code shows that).
+5. Organize code logically — imports, constants, functions, main execution.
+6. Use clear naming conventions and meaningful comments.
+*/
+ //#EndRegion
+
+
+//#Region EFFICIENCY
+/*
+Goal: Optimize for performance without sacrificing readability or correctness.
+Guidelines:
+1. Choose the right algorithm (O(n log n) preferred over O(n²) when possible).
+2. Reuse computed values; avoid redundant operations.
+3. Manage memory effectively — release or reuse resources.
+4. Use lazy evaluation or caching when appropriate.
+5. Measure performance with profiling tools before optimizing.
+*/
+ //#EndRegion
+
+
+//#Region CORRECTNESS
+/*
+Goal: Ensure code produces correct results in all valid cases.
+Guidelines:
+1. Validate input and handle invalid or edge cases.
+2. Write unit tests or assertions for key functions.
+3. Follow expected algorithmic logic precisely.
+4. Avoid silent failures — report or raise meaningful errors.
+5. Use clear preconditions and postconditions for each function.
+*/
+ //#EndRegion
+
+
+//#Region BEST PRACTICES
+/*
+Goal: Maintain high professional standards of code quality.
+Guidelines:
+1. Follow language-specific conventions (PEP 8, Google Style, etc.).
+2. Use version control (Git) and meaningful commit messages.
+3. Keep dependencies minimal and documented.
+4. Document the code: header comments, usage examples, and metadata.
+5. Use exception handling instead of abrupt termination.
+6. Write modular, testable, and reusable code.
+*/
+ //#EndRegion
+
+
+//#Region IMPLEMENTATION EXAMPLE
+/*
+Example function: Compute factorial of n using recursion with safeguards.
+The code below is language-agnostic pseudocode structure for any language.
+*/
+
+Function Factorial(n)
+    //Input validation
+    if n < 0
+        raise Error("Invalid input: n must be non-negative")
+    end if
+
+    //Base case
+    if n == 0 or n == 1
+        return 1
+    end if
+
+    //Recursive case
+    return n * Factorial(n - 1)
+end Function
+
+
+Main()
+    //Example of usage
+    value = 5
+    result = Factorial(value)
+    print("Factorial of", value, "is", result)
+end Main
+//#EndRegion

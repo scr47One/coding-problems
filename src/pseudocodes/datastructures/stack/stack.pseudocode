@@ -1,0 +1,29 @@
+class Stack
+    top
+
+IsEmpty(S)
+    if S.top is Null or S.top is 0
+        return true
+    else
+        return false
+
+Push(S, x)
+    if IsEmpty(S)
+        S.top = 1;
+    else
+        S.top = S.top + 1
+    
+    S[S.top] = x
+
+Pop(S)
+    if IsEmpty(S)
+        throw an error "underflow"
+    else 
+        delete S[S.top] 
+        S.top = S.top - 1
+
+Peek(S)
+    if IsEmpty(S)
+        throw an error "is empty"
+    else 
+        return S[S.top]

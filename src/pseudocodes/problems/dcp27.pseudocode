@@ -1,0 +1,26 @@
+/*
+Given a string of round, curly, and square open and closing brackets, return whether the brackets are balanced (well-formed).
+For example, given the string "([])[]({})", you should return true.
+Given the string "([)]" or "((()", you should return false.
+*/
+
+
+O = ["(", "[", "{"]
+C = [")", "]", "}"]
+BC = 0
+
+balancedBrackets(A)
+    if O not contains A[0]
+        return false
+    else
+        for i = 1 to A.length - 1
+            if O contains A[i]
+                BC = BC + 1
+            else if C[O[A[i-1]].index] is equals to A[i]
+                BC = BC - 1
+                DeletePair(A, i)
+            else
+                return false
+        if BC is bigger than 0
+            return false
+    return true
