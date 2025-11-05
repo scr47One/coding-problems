@@ -1,47 +1,77 @@
-//#Region
+//#Region STANDARD PSEUDOCODE TEMPLATE
+//Author: Humberto
+//Purpose: Standardized pseudocode file for algorithm and data structure study
+//Version: 1.0
+//#EndRegion
+
+
+//#Region UNDERSTANDING
+//Goal: Sort items using a random pivot
+//Approach: With a random pivot element of the collection, recursively make the minor values array and bigger values array, left and right to the pivot respectively
+//#EndRegion
+
+
+//#Region IDENTIFICATION
+//Algorithm name: Randomized QuickSort
+//Category: Sorting
+//Data structure used: Array
+//#EndRegion
+
+
+//#Region IMPLEMENTATION
+//Write your pseudocode here following the standard syntax
+
 //Given a function that takes an array A and two index for start and end (p, r) respectively
 QuickSort(A, p, r)
     //We make de condition to finish the recursivity
     //that is when the start index p is less than end index r
     if p < r
         //set the value of q calculated by the partition subroutine that takes the same parameters as QuickSort function
-        q = Partition(A, p, r)
+        q = RandomizedPartition(A, p, r)
         //Recursively repeat the left and right side of the array, each side without takes the pivot
         QuickSort(A, p, q - 1)
         QuickSort(A, q + 1, r)
+end QuickSort
 
-//The subroutine Partitions will return the current position of the pivot on the array
+//The subroutine Randomized will return the current position of the pivot on the array
 //this function takes the same parameters as the QuickSort one
-Partition(A, p, r)
+RandomizedPartition(A, p, r)
+    Exchange(A[Random(p, r)], A[r]) //Exchange the last element with a random element of the array, this omits the worst case
     //the pivot x starts with the A in r index value
     x = A[r]
     //the index for the values that be less than the pivot takes the value of the start index p minus 1
     i = p - 1
     //loop through the array from p to r 
-    for j = p to r
+    for j = p to r - 1
         //then compare if the A at j is less than the pivot x
         if A[j] < x
-        // if true increment i by 1 and swap the value of A[i] with A[j]
-        i = i + 1
-        swap A[i] with A[j]
+            // if true increment i by 1 and swap the value of A[i] with A[j]
+            i = i + 1
+            Exchange(A[i],A[j])
     //set the value of the pivot on the last value + 1 of i to the end at the minor values of the pivot
     //this, when the loop ends swap the A at r index with A at i + 1 index
-    swap A[i + 1] with A[r]
+    Exchange(A[i + 1], A[r])
     //finally return the index of the pivot that is i + 1
     return i + 1
-//by the moment we can ignore the swap function for minimal style
+    //by the moment we can ignore the swap function for minimal style
+end RandomizedPartition
+
 //#EndRegion
 
 
+//#Region COMPLEXITY
+//Time Complexity: [O(n log n)]
+//Space Complexity: [O(n log n)]
+//Best Case: [O(n log n)] if the array is already sorted
+//Worst Case: [O(n**2)] if the array is inverted
+//Average Case: [O(n log n)]
+//#EndRegion
 
-RandomizedPartition(A, p, r)
-    exchange A[Random(p, r)] with A[r]
-    x = A[r]
-    i = p - 1
-    for j = p to r
-        if A[j] < x
-            i = i + 1
-            exchange A[i] with A[j]
-    exchange A[i + 1] with A[r]
-    return i + 1
+
+//#Region PROBLEM SOLVING
+//Problem addressed: Worst case in the Partition base function is O(n**2)
+//Reasoning: Interchange the last element with a random one omits the case
+//Possible improvements: Using a median-of-three strategy or switching to InsertionSort for small subarrays could optimize performance further.
+//#EndRegion
+
 

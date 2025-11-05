@@ -7,9 +7,14 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "mocha"
+    "test": "mocha -r ts-node/register test/**/*.test.ts"
   },
   "dependencies": {
     "mocha": "^11.7.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.10.0",
+    "ts-node": "^10.9.2"
   }
 }
