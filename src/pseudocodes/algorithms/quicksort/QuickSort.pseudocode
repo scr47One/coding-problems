@@ -22,7 +22,7 @@
 //Write your pseudocode here following the standard syntax
 
 //Given a function that takes an array A and two index for start and end (p, r) respectively
-QuickSort(A, p, r)
+procedure QuickSort(A, p, r)
     //We make de condition to finish the recursivity
     //that is when the start index p is less than end index r
     if p < r
@@ -35,7 +35,7 @@ end QuickSort
 
 //The subroutine Randomized will return the current position of the pivot on the array
 //this function takes the same parameters as the QuickSort one
-RandomizedPartition(A, p, r)
+function RandomizedPartition(A, p, r)
     Exchange(A[Random(p, r)], A[r]) //Exchange the last element with a random element of the array, this omits the worst case
     //the pivot x starts with the A in r index value
     x = A[r]

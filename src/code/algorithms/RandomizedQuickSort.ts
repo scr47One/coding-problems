@@ -6,11 +6,11 @@ export class RandomizedQuickSort {
      * @param array the collection of elements
      * @returns {void}
      */
-    public quickSort(array: number[], low: number = 0, high: number = array.length - 1): void {
+    public sort(array: number[], low: number = 0, high: number = array.length - 1): void {
         if(low < high) {
             const mid = this.partition(array, low, high);
-            this.quickSort(array, low, mid - 1 )
-            this.quickSort(array, mid + 1, high )
+            this.sort(array, low, mid - 1 )
+            this.sort(array, mid + 1, high )
         }
     }
     /**

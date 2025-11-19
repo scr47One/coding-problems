@@ -1,68 +1,67 @@
-
-
 /*
- *  Insertion Sort
- *  A is a set of keys with n length
- *  Imagine if you want to sort a set of cards starting with de card with number 2
- *  first create a for-loop where j takes the number of the card 2
- *  this loop ends when it get the last card in the set
-*/
-/*region canon
-    for j=2 to A.length
-        //the variable key takes de value of the card in A in the current j position
-        //this is the card that we going to insert in the set
-        key = A[j]
-        //the i variable takes the value of j decremented by 1
-        i = j - 1
-        //with the while-loop get the condition to A in the position of i must be greater than key
-        //and i greater than 0
-        while i > 0 and A[i] > key
-            //A at i + 1 position takes de A at i current position
-            A[i + 1] = A[i]
-            //then decrement i
-            i = i - 1
-        //A at i + 1 position get the key value
-        A[i + 1] = key
+#Region STANDARD PSEUDOCODE TEMPLATE
+* Author: Humberto
+* Purpose: Standardized pseudocode file for algorithm and data structure study
+* Version: 1.0
+* Type: Review
+#EndRegion
+
+
+#Region UNDERSTANDING
+* Goal: Sort items by insert a key value into de collection, card stack like
+* Approach: Get an item starting with the second one, and compare with the next element to the left, if A[i] is less than the key stops 
+* in other case move on to the left side of the key element
+#EndRegion
+
+
+#Region IDENTIFICATION
+* Algorithm name: Insertion Sort
+* Category: Sorting
+* Data structure used: Array
+#EndRegion
+
 */
 
+//#Region IMPLEMENTATION
 /*
-* Given a function who receive an array A as a parameter, get the key value and replace with the next position if is bigger than the key value
-* by move the bigger values to the right till find the correct position of the key value that is where the value is equals or less than the key
+* Write your pseudocode here following the standard syntax
 */
-#region
-InsertionSort(A)
-    for j = 1 to A.length - 1
-        //set the value of the key value with A[j], this will change the key value for each element in the array
-        key =  A[j]
-        //i is the index of the other elements in the array, inits with the element before the key value [0,...i,key,...,n]
-        i = j - 1
-        //we loop through the array while i bigger than 0, because an array cannot have -1 index.
-        //and if the element before the key is bigger than the key
-        while i > 0 and A[i] > key
-            //we replace the next position of each value with the current value of i through the array
-            A[i + 1] = A[i]
-            //decrement i to get the element before the current element
-            i = i - 1
-        //finally replace the last value of i + 1 with the key value
-        A[i + 1] = key
-        //repeat
-#endregion
 
-//worst case O(n**2)
-//best case O(n)
 //create a function with an array as a parameter
-insertionSort(A)
+procedure insertionSort(A)
 //loop through the array from the second element (1 for 0-based languajes) to the end of the array
     for j = 1 to A.length - 1
         //set the value of the key element that is the current index in the loop
         key = A[j]
         //set the index of comparation that starts with the current index minus one
         i = j - 1
-        //loop through the array while the index of comparation be greater than or equals to 0 and the current index in the array greater than the key element
+        //loop through the array while the index of comparation be greater than or equals to 0 
+        //and the current index in the array greater than the key element
         while i >= 0 and A[i] > key
         //at the comparation index plus one set the value of the current comparation index and then decrement the comparation index
             A[i + 1] = A[i]
             i = i - 1
-        //while no, set the value of the key element in the final value of the comparation index plus one
+        end while
+        //set the value of the key element in the final value of the comparation index plus one
         A[i + 1] = key
+    end for
+end insertionSort
+//#EndRegion
 
+
+/*
+#Region COMPLEXITY
+* Time Complexity: [O(n)]
+* Space Complexity: [O(1)]
+* Best Case: Already sorted array O(n)
+* Worst Case: Inverted sorted array O(n**2)
+* Average Case: Unsorted randomly O(n**2)
+#EndRegion
+
+
+#Region PROBLEM SOLVING
+* Problem addressed: The worst case is too expensive in large collections
+* Reasoning: if the length "n" is too long, is too expensive, being the worst case O(n**2)
+* Possible improvements: Use only in short and semisorted collections
+#EndRegion
+*/

@@ -1,5 +1,32 @@
+/*
+#Region STANDARD PSEUDOCODE TEMPLATE
+* Author: Humberto
+* Purpose: Standardized pseudocode file for algorithm and data structure study
+* Version: 1.0
+#EndRegion
+
+
+#Region UNDERSTANDING
+* Goal: Divide in halfs and merge till  the collection is sorted
+* Approach: Divide in halfs recursively, then merge by compare each half element by element
+#EndRegion
+
+
+#Region IDENTIFICATION
+* Algorithm name: Merge sort
+* Category: Sorting
+* Data structure used: Array
+#EndRegion
+
+*/
+
+//#Region IMPLEMENTATION
+/*
+* Write your pseudocode here following the standard syntax
+*/
+
 //function merge that get A as an array, p, q, r for the indexes of start, divide and the end of the array, respectively
-Merge (A, p, q, r)
+procedure Merge (A, p, q, r)
     //n1 is the limit index of the left array (L), where L starts with 1 to n1, and + 1 as a sentinel value
     n1 = q - p + 1
 
@@ -39,7 +66,7 @@ Merge (A, p, q, r)
 
 //MERGE SORT
 //Merge sort uses recursivity to divide the initial value till get only one value per array, always if p < r
-MergeSort(A, p, r)
+procedure MergeSort(A, p, r)
     //check if the initial value is small than the final value
     if p < r
         //get the divider value of each array
@@ -50,44 +77,26 @@ MergeSort(A, p, r)
         MergeSort(A, q + 1, r)
         //finally use the Merge function to sort all arrays recursively
         Merge(A, p, q, r)
+//#EndRegion
+
+
+/*
+#Region COMPLEXITY
+* Time Complexity: [O(n log n)]
+* Space Complexity: [O(n)]
+* Best Case: Array already sorted
+* Worst Case: The array is inverse sorted
+* Average Case: the size plus the log of the size
+#EndRegion
+
+
+#Region PROBLEM SOLVING
+* Problem addressed: Maybe a lot of costs of memory if the array is too large
+* Reasoning: Each recursion is too expensive
+* Possible improvements: Implement Insertion sort for semi sorted subarrays
+#EndRegion
+*/
+
+
+
 #endregion
-
-
-Merge(A, p, q, r)
-    n1 = q - p + 1
-    n2 = r - q
-
-    Let L = [0..n1 + 1] and R = [0..n2 + 1]
-
-    for i = 0 to n1 - 1
-        L[i] = A[p + i]
-    
-    for i = 0 to n2 - 1
-        R[i] = A[q + 1 + i]
-
-    L[n1] = Infinity
-    R[n2] = Infinity
-
-    i = 0
-    j = 0
-
-    for k = p to r
-        if L[i] < R[j]
-            A[k] = L[i]
-            i = i + 1
-        else
-            A[k] = R[j]
-            j = j + 1
-
-MergeSort(A, p, r)
-    if p < r
-        q = (p + r) / 2
-        MergeSort(A, p, q)
-        MergeSort(A, q + 1, r)
-        Merge(A, p, q, r)
-
-
-
-
-
-
